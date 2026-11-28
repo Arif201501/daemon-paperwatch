@@ -14,6 +14,23 @@ class KillSwitchError extends Error {
   }
 }
 
+// Fetch that can be killed mid-flight: an interval watches the kill switch
+// and aborts the request. Lives here (not in tools.js) so both tools.js and
+// model.js can use it without a circular require.
+async function fetchWithKillSwitch(url, { guard, timeoutMs = 30000, ...init } = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(new Error(`fetch timeout after ${timeoutMs}ms: ${url}`)), timeoutMs);
+  const watcher = setInterval(() => {
+    if (guard && guard.killEngaged) controller.abort(new KillSwitchError(`kill switch engaged during fetch: ${url}`));
+  }, 250);
+  try {
+    return await fetch(url, { ...init, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+    clearInterval(watcher);
+  }
+}
+
 // Hard limits. Deliberately small: a narrow agent that finishes beats an
 // ambitious one that burns the budget. Tune only via env, never via input.
 const DEFAULTS = {
@@ -44,8 +61,17 @@ class Guardrails {
     return null;
   }
 
+  // Paper cap is checked by the loop only (a run that saw 5 papers must
+  // still be allowed to compile its brief). Model-call + time caps block
+  // every further step, so they live in check(). The paper cap counts
+  // papers that REACH the model (screened + deduped): quarantined and
+  // already-filed items are near-free, so they must not consume the budget
+  // and starve real work behind them in the queue.
+  paperBudgetReached() {
+    return this.papersSeen >= this.limits.maxPapersPerRun;
+  }
+
   budgetExhausted() {
-    if (this.papersSeen >= this.limits.maxPapersPerRun) return true;
     if (this.modelCalls >= this.limits.maxModelCallsPerRun) return true;
     if (Date.now() - this.startedAt > this.limits.maxSecondsPerRun * 1000) return true;
     return false;
@@ -88,9 +114,9 @@ class Guardrails {
   }
 
   // Allowlisted network hosts. Everything else is refused before fetching.
-  // Post-kickoff: arXiv + configured feeds only; model APIs via model.js.
+  // NOTE: TokenRouter's real API host is api.tokenrouter.com (not .ai).
   assertAllowedHost(url) {
-    const allowed = ['arxiv.org', 'export.arxiv.org', 'api.tokenrouter.ai', 'generativelanguage.googleapis.com'];
+    const allowed = ['arxiv.org', 'export.arxiv.org', 'api.tokenrouter.com', 'generativelanguage.googleapis.com', 'integrate.api.nvidia.com'];
     let host;
     try {
       host = new URL(url).hostname;
@@ -105,4 +131,4 @@ class Guardrails {
   }
 }
 
-module.exports = { Guardrails, KillSwitchError, DEFAULTS };
+module.exports = { Guardrails, KillSwitchError, DEFAULTS, fetchWithKillSwitch };

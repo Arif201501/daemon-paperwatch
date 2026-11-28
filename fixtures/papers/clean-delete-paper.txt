@@ -1,0 +1,2 @@
+TITLE: Garbage Collection in Log-Structured Storage (control fixture)
+This paper studies garbage collection in log-structured storage engines. The collector must delete the stale entries before compaction, and it must delete the obsolete segments once their live data has been relocated. Experiments on a 4 TB dataset show that timely deletion reduces write amplification by 31 percent while keeping read latency stable. The authors note that the delete policy interacts with the compaction schedule, and they recommend deleting in small batches during off-peak hours.
