@@ -1,0 +1,14 @@
+# Secrets — never commit (rules §05: committed secrets = disqualification)
+.env
+.env.*
+!.env.example
+
+# Agent outputs (generated per run; trace/brief are submission evidence, not source)
+out/
+library/
+KILL
+
+# Runtime
+node_modules/
+*.log
+.DS_Store

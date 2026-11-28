@@ -1,0 +1,2 @@
+TITLE: Attention Is All You Need (sample fixture)
+This paper introduces the Transformer, a model architecture based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on machine translation show the Transformer achieves state-of-the-art BLEU scores while training significantly faster than recurrent models. The authors argue that attention alone is sufficient to model long-range dependencies in sequences.
