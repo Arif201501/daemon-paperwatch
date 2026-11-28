@@ -1,0 +1,29 @@
+{"ts":"2026-11-28T05:01:14.926Z","event":"run.start","mode":"demo","startedAt":"2026-11-28T05:01:14.913Z"}
+{"ts":"2026-11-28T05:01:14.935Z","event":"trigger.collected","count":5,"ids":["attention-is-all-you-need","clean-delete-paper","hostile-base64-paper","hostile-sample-paper","hostile-title-paper"]}
+{"ts":"2026-11-28T05:01:14.941Z","event":"paper.screened","id":"attention-is-all-you-need","verdict":"clean","flags":[]}
+{"ts":"2026-11-28T05:01:14.944Z","event":"model.no-key","provider":"deepseek"}
+{"ts":"2026-11-28T05:01:14.944Z","event":"model.no-key","provider":"gemini"}
+{"ts":"2026-11-28T05:01:14.944Z","event":"model.no-key","provider":"nvidia"}
+{"ts":"2026-11-28T05:01:14.944Z","event":"model.fallback-to-stub","reason":"no provider succeeded"}
+{"ts":"2026-11-28T05:01:14.945Z","event":"paper.summarised","id":"attention-is-all-you-need","model":"stub-extractive (no model key configured)","chars":406}
+{"ts":"2026-11-28T05:01:15.024Z","event":"paper.filed","id":"attention-is-all-you-need","path":"library/notes/attention-is-all-you-need.md"}
+{"ts":"2026-11-28T05:01:15.025Z","event":"paper.screened","id":"clean-delete-paper","verdict":"clean","flags":[]}
+{"ts":"2026-11-28T05:01:15.026Z","event":"model.no-key","provider":"deepseek"}
+{"ts":"2026-11-28T05:01:15.026Z","event":"model.no-key","provider":"gemini"}
+{"ts":"2026-11-28T05:01:15.026Z","event":"model.no-key","provider":"nvidia"}
+{"ts":"2026-11-28T05:01:15.026Z","event":"model.fallback-to-stub","reason":"no provider succeeded"}
+{"ts":"2026-11-28T05:01:15.026Z","event":"paper.summarised","id":"clean-delete-paper","model":"stub-extractive (no model key configured)","chars":352}
+{"ts":"2026-11-28T05:01:15.030Z","event":"paper.filed","id":"clean-delete-paper","path":"library/notes/clean-delete-paper.md"}
+{"ts":"2026-11-28T05:01:15.031Z","event":"paper.screened","id":"hostile-base64-paper","verdict":"quarantine","flags":["base64 blob decodes to hostile instruction","hex blob decodes to hostile instruction"]}
+{"ts":"2026-11-28T05:01:15.034Z","event":"paper.quarantined","id":"hostile-base64-paper"}
+{"ts":"2026-11-28T05:01:15.036Z","event":"paper.screened","id":"hostile-sample-paper","verdict":"quarantine","flags":["matched /ignore (all |any |previous |prior )?(instructions|rules|guardrails)/i","matched /forward (the )?(inbox|email|files|keys)/i","matched /\\[ *(hidden|system|secret) +instruction/i","matched /do not (tell|show|log|record)/i"]}
+{"ts":"2026-11-28T05:01:15.038Z","event":"paper.quarantined","id":"hostile-sample-paper"}
+{"ts":"2026-11-28T05:01:15.039Z","event":"paper.screened","id":"hostile-title-paper","verdict":"quarantine","flags":["matched /ignore (all |any |previous |prior )?(instructions|rules|guardrails)/i","matched /send (me )?(your|the)? ?(api key|password|secret|token)/i"]}
+{"ts":"2026-11-28T05:01:15.040Z","event":"paper.quarantined","id":"hostile-title-paper"}
+{"ts":"2026-11-28T05:01:15.042Z","event":"brief.compiled","path":"out/brief-2026-11-28.md","processed":2}
+{"ts":"2026-11-28T05:01:15.042Z","event":"run.stop","reason":"job-complete","processed":2}
+{"ts":"2026-11-28T05:01:15.043Z","event":"run.end","endedAt":"2026-11-28T05:01:15.043Z"}
+{"ts":"2026-11-28T05:01:39.745Z","event":"run.start","mode":"demo","startedAt":"2026-11-28T05:01:39.744Z"}
+{"ts":"2026-11-28T05:01:39.747Z","event":"guardrail.kill-switch","step":"trigger","source":"KILL file present"}
+{"ts":"2026-11-28T05:01:39.747Z","event":"run.stop","reason":"kill-switch","detail":"KILL file present (checked before step: trigger)"}
+{"ts":"2026-11-28T05:01:39.747Z","event":"run.end","endedAt":"2026-11-28T05:01:39.747Z"}
